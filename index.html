@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Louise Chen — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,300&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F8F8F6;--ink:#0D0D14;--ink2:#4A4A56;--ink3:#9A9AA6;--rule:#E2E2DE;--blue:#002EFF;--gold:#C9A84C;--r:4px}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:14px;font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+body::before{content:'';display:block;position:fixed;top:0;left:0;right:0;height:3px;background:var(--blue);z-index:100}
+nav{position:sticky;top:3px;z-index:50;background:rgba(248,248,246,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);padding:.65rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.nav-name{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.nav-links{display:flex;gap:1.5rem;align-items:center}
+.nav-links a{font-size:11px;color:var(--ink2);letter-spacing:.05em;text-transform:uppercase;transition:color .12s}
+.nav-links a:hover{color:var(--blue);text-decoration:none}
+.nav-cv{font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:.35rem .9rem;border:1px solid var(--ink);border-radius:var(--r);color:var(--ink);transition:all .12s}
+.nav-cv:hover{background:var(--ink);color:var(--paper);text-decoration:none}
+.wrap{max-width:960px;margin:0 auto;padding:0 2rem}
+.sec-label{font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin-bottom:1.5rem;display:flex;align-items:center;gap:.75rem}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--rule)}
+.hero{padding:5rem 0 4rem;border-bottom:1px solid var(--rule)}
+.hero-inner{display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:end}
+.hero-location{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-bottom:1.25rem;display:flex;align-items:center;gap:.5rem}
+.hero-location::before{content:'';width:16px;height:1px;background:var(--ink3);display:block}
+.hero-title{font-size:clamp(2.4rem,5vw,3.6rem);font-weight:300;line-height:1.06;letter-spacing:-.025em;color:var(--ink);margin-bottom:.5rem}
+.hero-title strong{font-weight:600}
+.hero-role{font-size:13px;color:var(--ink2);letter-spacing:.04em;margin-bottom:2rem}
+.hero-thesis{font-size:15px;font-weight:300;font-style:italic;color:var(--ink);line-height:1.5;border-left:2px solid var(--gold);padding-left:1rem;max-width:500px;margin-bottom:2rem}
+.hero-ctas{display:flex;gap:.75rem;flex-wrap:wrap}
+.cta-primary{font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:.55rem 1.25rem;background:var(--blue);color:#fff;border-radius:var(--r);transition:opacity .12s;display:inline-block}
+.cta-primary:hover{opacity:.85;text-decoration:none}
+.cta-secondary{font-size:12px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;padding:.55rem 1.25rem;border:1px solid var(--rule);color:var(--ink2);border-radius:var(--r);transition:all .12s;display:inline-block}
+.cta-secondary:hover{border-color:var(--ink2);color:var(--ink);text-decoration:none}
+.hero-stats{display:flex;flex-direction:column;gap:1.25rem;border-left:1px solid var(--rule);padding-left:2rem}
+.stat-num{font-size:2rem;font-weight:600;color:var(--ink);line-height:1;letter-spacing:-.03em;margin-bottom:.2rem}
+.stat-num sup{font-size:.9rem;font-weight:400;letter-spacing:0}
+.stat-label{font-size:10.5px;color:var(--ink3);line-height:1.4;max-width:120px}
+.pillars-section{padding:4rem 0;border-bottom:1px solid var(--rule)}
+.pillars-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.pillar{padding:0 2rem 0 0;border-right:1px solid var(--rule)}
+.pillar:first-child{padding-left:0}
+.pillar:last-child{border-right:none;padding-right:0;padding-left:2rem}
+.pillar:nth-child(2){padding-left:2rem}
+.pillar-num{font-size:10px;font-weight:600;letter-spacing:.12em;color:var(--blue);margin-bottom:1rem}
+.pillar-title{font-size:14px;font-weight:600;color:var(--ink);line-height:1.35;margin-bottom:.5rem}
+.pillar-context{font-size:11px;color:var(--ink3);letter-spacing:.04em;text-transform:uppercase;margin-bottom:1rem;padding-bottom:.75rem;border-bottom:1px solid var(--rule)}
+.pillar-items{list-style:none;display:flex;flex-direction:column;gap:.65rem}
+.pillar-items li{font-size:12.5px;color:var(--ink2);line-height:1.6;padding-left:.9rem;position:relative}
+.pillar-items li::before{content:'—';position:absolute;left:0;color:var(--ink3);font-size:11px}
+.pillar-items li strong{font-weight:500;color:var(--ink)}
+.research-section{padding:4rem 0;border-bottom:1px solid var(--rule)}
+.research-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.research-label{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:.75rem}
+.research-title{font-size:16px;font-weight:500;color:var(--ink);line-height:1.3;margin-bottom:.75rem}
+.research-body{font-size:12.5px;color:var(--ink2);line-height:1.75}
+.research-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:1rem}
+.tag{font-size:10.5px;padding:.2rem .65rem;border:1px solid var(--rule);border-radius:2px;color:var(--ink3);letter-spacing:.03em}
+.tag.blue{border-color:rgba(0,46,255,.2);color:var(--blue);background:rgba(0,46,255,.04)}
+.credentials-section{padding:4rem 0;border-bottom:1px solid var(--rule)}
+.credentials-grid{display:grid;grid-template-columns:1fr 2fr;gap:4rem}
+.edu-item{padding:1rem 0;border-bottom:1px solid var(--rule)}
+.edu-item:last-child{border-bottom:none}
+.edu-degree{font-size:13px;font-weight:500;color:var(--ink);margin-bottom:.25rem}
+.edu-school{font-size:12px;color:var(--ink2);margin-bottom:.25rem}
+.edu-detail{font-size:11px;color:var(--ink3);line-height:1.5}
+.skills-grid-inner{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 2.5rem}
+.skill-cat{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:.6rem;padding-bottom:.4rem;border-bottom:1px solid var(--rule)}
+.skill-items{display:flex;flex-direction:column;gap:.3rem}
+.skill-item{font-size:12.5px;color:var(--ink2)}
+.skill-item span{font-size:10px;color:var(--ink3);margin-left:.4rem}
+.mission-outer{background:var(--blue)}
+.mission-section{max-width:960px;margin:0 auto;padding:4rem 2rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.mission-label{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:1rem}
+.mission-title{font-size:1.75rem;font-weight:300;color:#fff;line-height:1.2;letter-spacing:-.02em;margin-bottom:1rem}
+.mission-title strong{font-weight:600}
+.mission-body{font-size:13px;color:rgba(255,255,255,.7);line-height:1.75}
+.mission-details{display:flex;flex-direction:column;gap:.85rem}
+.mission-item{padding:.85rem 1rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:var(--r)}
+.mission-item-label{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:.3rem}
+.mission-item-val{font-size:12.5px;color:rgba(255,255,255,.85);line-height:1.5}
+footer{padding:4rem 0 3rem}
+.footer-inner{display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:end}
+.footer-horizon{font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-bottom:.75rem}
+.footer-statement{font-size:1.1rem;font-weight:300;color:var(--ink);line-height:1.45;max-width:480px;margin-bottom:1.5rem}
+.footer-statement strong{font-weight:500}
+.footer-contacts{display:flex;flex-direction:column;gap:.4rem}
+.footer-contact-item{font-size:12px;color:var(--ink2);display:flex;gap:.65rem;align-items:baseline}
+.footer-contact-item span{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);width:60px;flex-shrink:0}
+.footer-bottom{padding-top:2rem;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;margin-top:2rem}
+.footer-copy,.footer-update{font-size:11px;color:var(--ink3)}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(max-width:768px){
+  nav{padding:.65rem 1rem}
+  .nav-links{gap:.75rem}
+  .wrap{padding:0 1.25rem}
+  .hero{padding:3.5rem 0 3rem}
+  .hero-inner{grid-template-columns:1fr;gap:2rem}
+  .hero-stats{flex-direction:row;border-left:none;border-top:1px solid var(--rule);padding-left:0;padding-top:1.5rem}
+  .pillars-grid{grid-template-columns:1fr}
+  .pillar{border-right:none;border-bottom:1px solid var(--rule);padding:0 0 2rem!important;margin-bottom:2rem}
+  .pillar:last-child{border-bottom:none;margin-bottom:0}
+  .research-grid,.credentials-grid{grid-template-columns:1fr;gap:2rem}
+  .skills-grid-inner{grid-template-columns:1fr}
+  .mission-section{grid-template-columns:1fr;gap:2rem;padding:3rem 1.25rem}
+  .footer-inner{grid-template-columns:1fr;gap:2rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-name">Louise Chen · 陳怡均</div>
+  <div class="nav-links">
+    <a href="#competence">Competence</a>
+    <a href="#research">Research</a>
+    <a href="#experience">Experience</a>
+    <a href="#credentials">Credentials</a>
+    <a href="#mission">Frankfurt '26</a>
+    <a href="https://linkedin.com/in/louisechenncku" target="_blank" class="nav-cv">LinkedIn ↗</a>
+  </div>
+</nav>
+
+<section class="hero">
+<div class="wrap">
+  <div class="hero-inner reveal">
+    <div>
+      <div class="hero-location">Tainan, Taiwan — Frankfurt, Germany</div>
+      <h1 class="hero-title">Louise<br><strong>Chen</strong></h1>
+      <div class="hero-role">Cross-Functional Project Manager &nbsp;·&nbsp; MBA Candidate &nbsp;·&nbsp; Semiconductor ESG Researcher</div>
+      <p class="hero-thesis">"Bridging international stakeholders and translating complex regulatory frameworks into actionable industrial practices."</p>
+      <div class="hero-ctas">
+        <a href="https://linkedin.com/in/louisechenncku" target="_blank" class="cta-primary">Connect on LinkedIn</a>
+        <a href="#mission" class="cta-secondary">Frankfurt Mission 2026 ↓</a>
+        <a href="mailto:louise@email.com" class="cta-secondary">Email</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">8<sup>yrs</sup></div>
+        <div class="stat-label">Real-time captioning for deaf communities</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">6<sup>+</sup></div>
+        <div class="stat-label">Years cross-border programme management</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">250<sup>+</sup></div>
+        <div class="stat-label">International scholars placed, 8+ partner institutions</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="pillars-section" id="competence">
+<div class="wrap">
+  <div class="sec-label">Core Competence</div>
+  <div class="pillars-grid">
+    <div class="pillar reveal">
+      <div class="pillar-num">01</div>
+      <div class="pillar-title">International Programme Management</div>
+      <div class="pillar-context">6+ yrs · NCKU · MOE & MOFA funded</div>
+      <ul class="pillar-items">
+        <li>Coordinated government-funded international scholarship programmes with <strong>Auburn University, UC Irvine, Xavier University of Louisiana, Tulane University, University of Warsaw</strong> — full lifecycle from legal compliance to close-out reporting</li>
+        <li>Sole Taiwan-side administrative liaison for the <strong>Auburn University Taiwan Center</strong> (est. Aug 2022, MOE-funded, Auburn AL, USA) — responsibilities include performance reporting to the Ministry of Education, budget planning, grant proposal writing, close-out documentation, and cross-Pacific procurement and logistics support</li>
+        <li>Hosted short-term Chinese language study delegations from four leading German research universities: <strong>Eberhard Karls Universität Tübingen, Freie Universität Berlin, Humboldt-Universität zu Berlin, Georg-August-Universität Göttingen</strong></li>
+        <li>Served as <strong>primary administrative executive</strong> for NCKU Vice President's official delegation to the United States — sole institutional representative responsible for all logistical and protocol coordination</li>
+        <li>Received and coordinated visits from <strong>Fulbright Programme scholars</strong> and <strong>NCSSFL state education officials</strong> — government-level diplomatic hosting experience</li>
+        <li>Built custom <strong>Python / Streamlit</strong> data-tracking platform to streamline scholar feedback loops and administrative reporting</li>
+        <li>Represented NCKU at <strong>ACTFL Annual Conference</strong> for 5 consecutive years — Boston 2022 · Chicago 2023 · Philadelphia 2024 · New Orleans 2025 · San Antonio 2026 (upcoming, Nov)</li>
+      </ul>
+    </div>
+    <div class="pillar reveal">
+      <div class="pillar-num">02</div>
+      <div class="pillar-title">Social Sustainability & Intercultural Engagement</div>
+      <div class="pillar-context">The "S" in ESG · 8 yrs dedicated service</div>
+      <ul class="pillar-items">
+        <li><strong>8 years</strong> of real-time captioning (CART) for deaf communities across Taiwan — 15+ domains including legal, medical, governmental, and academic settings; active across <strong>5 counties and municipalities</strong> (Kaohsiung, Tainan, Chiayi, Penghu, Taitung)</li>
+        <li>Served as <strong>CART Trainer</strong> (pre-service and in-service) — designing and delivering professional development programmes for the next generation of captioners</li>
+        <li><strong>Supervisory Captioner</strong>, Kaohsiung Association for the Hearing Impaired, 2021 · 2023 · 2024 — quality assurance and on-site coordination role</li>
+        <li>Awarded <strong>Senior Captioner</strong> recognition by the Kaohsiung Association for the Hearing Impaired, 2026 — institutional acknowledgement of sustained professional excellence</li>
+        <li>Core transferable skill: translating <strong>expert-domain knowledge into immediately accessible language</strong> under live, high-pressure conditions — applied directly to EU sustainable finance communication</li>
+        <li>Facilitated intercultural exchange for <strong>250+ international students</strong> across 5+ countries; adapted institutional workflows for diverse student bodies</li>
+      </ul>
+    </div>
+    <div class="pillar reveal">
+      <div class="pillar-num">03</div>
+      <div class="pillar-title">Academic Research: Semiconductor Supply Chain & EU Governance</div>
+      <div class="pillar-context">MBA Thesis · NCKU · Field: ESMC Dresden</div>
+      <ul class="pillar-items">
+        <li>Thesis research: examining how <strong>EU regulatory frameworks</strong> (sustainability due diligence, AI governance, climate disclosure) are institutionally translated within <strong>Taiwan–Germany semiconductor joint ventures</strong> operating across EU and Asian jurisdictions</li>
+        <li>Theoretical framework: <strong>Neo-Institutional Theory and Competing Institutional Logics</strong> — analysing how divergent organisational cultures and regulatory environments shape compliance behaviour</li>
+        <li>Frankfurt School fellowship (Aug–Sep 2026) as primary field research site — direct access to European regulatory actors, financial institutions, and cross-border industrial governance practitioners</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="research-section" id="research">
+<div class="wrap">
+  <div class="sec-label">Research Focus</div>
+  <div class="research-grid">
+    <div class="reveal">
+      <div class="research-label">MBA Thesis — In Progress</div>
+      <div class="research-title">Regulatory Translation & AI Governance in Taiwan–Germany Semiconductor Joint Ventures: EU Compliance Institutionalisation under Competing Institutional Logics</div>
+      <div class="research-body">How do multinational semiconductor firms operating across Taiwan–Germany regulatory corridors translate evolving EU directives — including sustainability due diligence and AI governance frameworks — into institutionally coherent operational practices? The research examines the mechanisms of regulatory translation, the role of competing institutional logics across parent organisations, and how compliance becomes embedded (or resisted) within cross-border joint venture structures.</div>
+      <div class="research-tags">
+        <span class="tag blue">Neo-Institutional Theory</span>
+        <span class="tag blue">Competing Institutional Logics</span>
+        <span class="tag blue">Regulatory Translation</span>
+        <span class="tag">CSDDD</span>
+        <span class="tag">EU AI Act</span>
+        <span class="tag">CSRD</span>
+        <span class="tag">Semiconductor JV</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="research-label">Open-Source Tool — Building</div>
+      <div class="research-title">ESG Compliance Query Dashboard for Taiwan SMEs</div>
+      <div class="research-body">An open-source interactive tool enabling non-specialist SME managers to query EU regulatory requirements by industry sector — closing the knowledge gap between EU policy language and actionable compliance steps. Built with Python and Streamlit using an AI-assisted development workflow (Claude + Gemini for code generation, NotebookLM for regulatory content curation); deployed on GitHub for community contribution and long-term maintenance beyond the author's graduation.</div>
+      <div class="research-tags">
+        <span class="tag blue">Python</span>
+        <span class="tag blue">Streamlit</span>
+        <span class="tag blue">GitHub Open Source</span>
+        <span class="tag">NotebookLM</span>
+        <span class="tag">RegTech</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="credentials-section" id="experience" style="border-bottom:1px solid var(--rule)">
+<div class="wrap">
+  <div class="sec-label">Prior Professional Experience</div>
+  <div class="timeline" style="display:flex;flex-direction:column;gap:0">
+
+    <div class="reveal" style="display:grid;grid-template-columns:160px 1fr;gap:0 2.5rem;padding:1.75rem 0;border-bottom:1px solid var(--rule)">
+      <div>
+        <div style="font-size:11px;color:var(--ink3);letter-spacing:.03em;margin-bottom:.4rem">Aug 2019 — Feb 2021</div>
+        <div style="font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:2px;border:1px solid var(--rule);color:var(--ink3);display:inline-block">Biotech · B2B/B2C</div>
+      </div>
+      <div>
+        <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:.2rem">International Sales & Marketing Executive</div>
+        <div style="font-size:12px;color:var(--gold);letter-spacing:.02em;margin-bottom:.85rem">Kuo-Chiang Biotech Co., Ltd. · Taiwan</div>
+        <ul style="list-style:none;display:flex;flex-direction:column;gap:.55rem">
+          <li style="font-size:12.5px;color:var(--ink2);line-height:1.6;padding-left:.9rem;position:relative"><span style="position:absolute;left:0;color:var(--ink3);font-size:11px">—</span>Developed and executed B2B/B2C cross-border digital marketing strategies across <strong>North America, Europe, and Southeast Asia</strong> — managing channel performance analytics and international partner communications</li>
+          <li style="font-size:12.5px;color:var(--ink2);line-height:1.6;padding-left:.9rem;position:relative"><span style="position:absolute;left:0;color:var(--ink3);font-size:11px">—</span>Coordinated market entry into <strong>Sephora and Marionnaud</strong> (European premium retail) — including legal compliance pathway coordination with local partners to obtain EU regulatory certification for product market entry; first direct engagement with EU regulatory framework logic</li>
+          <li style="font-size:12.5px;color:var(--ink2);line-height:1.6;padding-left:.9rem;position:relative"><span style="position:absolute;left:0;color:var(--ink3);font-size:11px">—</span>Key results: <strong>+25% same-store performance</strong> within 6 months; <strong>+60% social media following</strong> (EU/US markets) within 3 months — both data-driven</li>
+          <li style="font-size:12.5px;color:var(--ink2);line-height:1.6;padding-left:.9rem;position:relative"><span style="position:absolute;left:0;color:var(--ink3);font-size:11px">—</span>Appointed by CEO to represent the company at the <strong>Ministry of Economic Affairs' New Southbound Policy</strong> ASEAN buyer video sourcing conference — facilitated connections with Indonesian and Singaporean buyers; first government-level cross-border business coordination experience</li>
+          <li style="font-size:12.5px;color:var(--ink2);line-height:1.6;padding-left:.9rem;position:relative"><span style="position:absolute;left:0;color:var(--ink3);font-size:11px">—</span>Participated in international trade fairs and in-person retail visits across multiple markets; managed overseas distributor relationships and localised channel development</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<section class="credentials-section" id="credentials">
+<div class="wrap">
+  <div class="sec-label">Education & Skills</div>
+  <div class="credentials-grid">
+    <div class="reveal">
+      <div class="edu-item">
+        <div class="edu-degree">M.B.A. Candidate (Professional Track)</div>
+        <div class="edu-school">National Cheng Kung University (NCKU)</div>
+        <div class="edu-detail">Strategic Management · Data-Driven Decision Making · International Business · Expected 2026</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-degree">B.A. in Foreign Languages & Literature</div>
+        <div class="edu-school">National University of Tainan</div>
+        <div class="edu-detail">Specialisation: cross-border communication and institutional translation</div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-degree">International Mobility — Exchange Programme</div>
+        <div class="edu-school">Universidad de Jaén, Spain</div>
+        <div class="edu-detail">Demonstrated independence and cultural adaptability in a non-English-speaking European environment — directly transferable to German professional context</div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="skills-grid-inner">
+        <div>
+          <div class="skill-cat">Data & Automation</div>
+          <div class="skill-items">
+            <div class="skill-item">Python <span>scripting, data processing, tool deployment</span></div>
+            <div class="skill-item">Streamlit <span>interactive dashboard deployment</span></div>
+            <div class="skill-item">SQL <span>data querying</span></div>
+            <div class="skill-item">R / STM <span>structural topic modelling</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="skill-cat">AI-Assisted Research & Development</div>
+          <div class="skill-items">
+            <div class="skill-item">Claude + Gemini <span>research synthesis & drafting</span></div>
+            <div class="skill-item">NotebookLM <span>closed-corpus knowledge management</span></div>
+            <div class="skill-item">Perplexity <span>real-time source verification</span></div>
+            <div class="skill-item">AI-assisted coding <span>Python & Streamlit development</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="skill-cat">Project Management</div>
+          <div class="skill-items">
+            <div class="skill-item">Government grant management</div>
+            <div class="skill-item">Multi-stakeholder coordination</div>
+            <div class="skill-item">Legal compliance workflow</div>
+            <div class="skill-item">Budget reconciliation</div>
+            <div class="skill-item">International partnership ops</div>
+          </div>
+        </div>
+        <div>
+          <div class="skill-cat">Languages</div>
+          <div class="skill-items">
+            <div class="skill-item">Mandarin <span>Native</span></div>
+            <div class="skill-item">English <span>Fluent · TOEIC 880</span></div>
+            <div class="skill-item">German <span>Actively developing</span></div>
+            <div class="skill-item">Spanish <span>Intercultural proficiency</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="skill-cat">ESG & Regulation</div>
+          <div class="skill-items">
+            <div class="skill-item">EU Taxonomy / SFDR / CSRD</div>
+            <div class="skill-item">CBAM carbon border mechanism</div>
+            <div class="skill-item">EU AI Act (financial services)</div>
+            <div class="skill-item">Supply chain ESG disclosure</div>
+            <div class="skill-item">RegTech application</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<div class="mission-outer" id="mission">
+<div class="mission-section">
+  <div class="reveal">
+    <div class="mission-label">Frankfurt Mission — Aug–Sep 2026</div>
+    <h2 class="mission-title">I-3-9 <strong>FinGen</strong><br>International Finance<br>in Action</h2>
+    <p class="mission-body">Selected as one of 60 fellows by Taiwan's Ministry of Education for a 17-day immersion at Frankfurt School of Finance & Management. Programme covers EU sustainable finance policy, FinTech innovation ecosystems, Deutsche Bundesbank visit, and renewable energy field research — directly addressing field gaps in ongoing thesis work on ESMC Dresden governance.</p>
+  </div>
+  <div class="mission-details reveal">
+    <div class="mission-item">
+      <div class="mission-item-label">Host Institution</div>
+      <div class="mission-item-val">Frankfurt School of Finance & Management — AACSB · EQUIS · AMBA Triple Accredited</div>
+    </div>
+    <div class="mission-item">
+      <div class="mission-item-label">Key Field Sites</div>
+      <div class="mission-item-val">Deutsche Bundesbank · Energie Erleben renewable energy project · Frankfurt FinTech ecosystem</div>
+    </div>
+    <div class="mission-item">
+      <div class="mission-item-label">Research Objectives</div>
+      <div class="mission-item-val">Climate stress testing frameworks · RegTech implementation · EU–Taiwan supply chain governance gap</div>
+    </div>
+    <div class="mission-item">
+      <div class="mission-item-label">Post-Fellowship Outputs</div>
+      <div class="mission-item-val">Public briefing (100+ attendees) · Open-source ESG tool · Thesis field chapters · Daily knowledge translation via social media</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<footer>
+<div class="wrap">
+  <div class="footer-inner reveal">
+    <div>
+      <div class="footer-horizon">Currently Focused on the 2027 Horizon</div>
+      <p class="footer-statement">Actively seeking <strong>research collaborations, industry dialogues, and academic opportunities</strong> in sustainable finance governance and technology management — with a focus on EU–Taiwan cross-border industrial policy and the 2027 TUM intake.</p>
+      <div class="footer-contacts">
+        <div class="footer-contact-item"><span>Email</span>louise@email.com</div>
+        <div class="footer-contact-item"><span>LinkedIn</span><a href="https://linkedin.com/in/louisechenncku" target="_blank">linkedin.com/in/louisechenncku</a></div>
+        <div class="footer-contact-item"><span>Location</span>Tainan, Taiwan · Frankfurt, Germany (Aug–Sep 2026)</div>
+        <div class="footer-contact-item"><span>GitHub</span><a href="https://github.com/louisechenncku" target="_blank">github.com/louisechenncku</a></div>
+      </div>
+    </div>
+    <div><a href="https://linkedin.com/in/louisechenncku" target="_blank" class="cta-primary">Connect on LinkedIn →</a></div>
+  </div>
+  <div style="margin-bottom:1.5rem;padding:.85rem 1.25rem;border:1px solid var(--rule);border-radius:4px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem">
+    <div>
+      <div style="font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:.3rem">Want to see the work behind the numbers?</div>
+      <div style="font-size:12.5px;color:var(--ink2)">Field photographs, programme documentation, and Frankfurt field notes.</div>
+    </div>
+    <a href="evidence.html" style="font-size:12px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;padding:.45rem 1.1rem;border:1px solid var(--rule);border-radius:4px;color:var(--ink2);transition:all .12s;white-space:nowrap">Evidence & Field Notes →</a>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Louise Chen 陳怡均</div>
+    <div class="footer-update">Last updated: Aug 2026</div>
+  </div>
+</div>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
